@@ -42,7 +42,7 @@ flutter:
   assets:
     - assets/
     - assets/images/
-    - assets/southeren_food_detector2.tflite
+    
     - assets/labels_southren.txt
 
   # fonts:

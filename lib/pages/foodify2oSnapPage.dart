@@ -1,4 +1,4 @@
-import 'dart:convert';
+// import 'dart:convert';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,9 +8,9 @@ import 'package:foodify2o/utils/searchinput.dart';
 import 'package:permission_handler/permission_handler.dart';
 
 import 'foodify2opreviewPage.dart';
-import 'package:http/http.dart' as http;
+// import 'package:http/http.dart' as http;
 
-import 'dart:io';
+// import 'dart:io';
 
 class SnapTrackPage extends StatefulWidget {
   final String appBarTitle;

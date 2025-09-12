@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:io';
+// import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -45,23 +45,15 @@ class _PreviewPageState extends State<PreviewPage> {
     setState(() => _isCameraInitialized = true);
   }
 
-  Future<void> _captureImage() async {
-    if (!_isCameraInitialized) return;
-
-    try {
-      final XFile image = await _cameraController!.takePicture();
-      print("📸 Captured: ${image.path}");
-      await detectFood(image.path);
-    } catch (e) {
-      print("❌ Capture error: $e");
-    }
-  }
+  
 
   Future<void> detectFood(String imagePath) async {
+  print("👉 detectFood called with: $imagePath");
+  try {
     var request = http.MultipartRequest(
-      'POST',
-      Uri.parse('http://192.168.1.5:5001/detect'),
-    );
+  'POST',
+  Uri.parse('http://172.70.97.52:5001/detect'),
+);
 
     request.files.add(await http.MultipartFile.fromPath('image', imagePath));
 
@@ -75,7 +67,31 @@ class _PreviewPageState extends State<PreviewPage> {
     } else {
       print('❌ Detection failed: ${response.statusCode}');
     }
+  } catch (e) {
+    print("Error in detectFood: $e");
   }
+}
+
+
+  Future<void> _captureImage() async {
+  if (_cameraController == null || !_cameraController!.value.isInitialized) {
+    print("❌ Camera not initialized");
+    return;
+  }
+
+  try {
+    print("👉 Capturing image...");
+    final XFile image = await _cameraController!.takePicture();
+    print("📸 Captured: ${image.path}");
+
+    // ✅ Call detectFood
+    print("👉 Calling detectFood...");
+    await detectFood(image.path);
+  } catch (e) {
+    print("❌ Capture error: $e");
+  }
+}
+
 
   void _showResultDialog(dynamic result) {
     showDialog(
@@ -107,33 +123,33 @@ class _PreviewPageState extends State<PreviewPage> {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // Full-Screen Camera Preview
+          
           _isCameraInitialized
               ? Positioned.fill(child: CameraPreview(_cameraController!))
               : Center(child: CircularProgressIndicator()),
 
-          // Camera Framing Guide (Rounded Corners)
+          
           Positioned.fill(
             child: CustomPaint(
               painter: RoundedFramePainter(),
             ),
           ),
 
-          // Top Buttons & SnapFood Text
+          
           Positioned(
             top: 40,
             left: 5,
             child: IconButton(
-              icon: Icon(Icons.arrow_back, color: Colors.white, size: 30),
+              icon: const Icon(Icons.arrow_back, color: Colors.white, size: 30),
               onPressed: () => Navigator.pop(context),
             ),
           ),
-          Positioned(
+          const Positioned(
             top: 40,
             right: 60,
             child: Icon(Icons.flash_on, color: Colors.white, size: 30),
           ),
-          Positioned(
+          const Positioned(
             top: 40,
             right: 20,
             child: Icon(Icons.auto_awesome, color: Colors.white, size: 30),
@@ -141,7 +157,7 @@ class _PreviewPageState extends State<PreviewPage> {
           Positioned(
             top: 85,
             left: MediaQuery.of(context).size.width / 2 - 60,
-            child: Row(
+            child: const Row(
               children: [
                 Icon(Icons.camera, color: Colors.white, size: 28),
                 SizedBox(width: 10),
@@ -166,7 +182,7 @@ class _PreviewPageState extends State<PreviewPage> {
               child: Container(
                 width: 70,
                 height: 70,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.white,
                   shape: BoxShape.circle,
                 ),
@@ -175,7 +191,7 @@ class _PreviewPageState extends State<PreviewPage> {
           ),
 
           // Gallery Button (Bottom Left)
-          Positioned(
+          const Positioned(
             bottom: 40,
             left: 30,
             child: Icon(Icons.image, color: Colors.white, size: 40),
