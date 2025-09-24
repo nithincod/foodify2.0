@@ -87,3 +87,4 @@ curl -X POST -F image=@test.png http://localhost:5001/detect
 
 
 
+# FlightHotelAgent
